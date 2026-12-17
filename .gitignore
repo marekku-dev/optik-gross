@@ -1,0 +1,6 @@
+# client materials and working files stay local
+materials/
+renders/
+.DS_Store
+node_modules/
+__pycache__/

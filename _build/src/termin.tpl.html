@@ -1,0 +1,86 @@
+<section class="p-hero">
+  {{header}}
+  <div class="content">
+    <p class="eyebrow">Termin</p>
+    <h1 class="h1">Termin buchen</h1>
+    <p class="lead">Ohne Registrierung, in zwei Minuten. Wir melden uns mit einer Bestätigung bei Ihnen.</p>
+  </div>
+</section>
+
+<main>
+<section class="p-sec" style="padding-top:48px" aria-label="Terminformular">
+  <div class="wrap">
+    <div class="form-wrap">
+      <form class="form" id="termin-form">
+        <fieldset>
+          <legend>Was führt Sie zu uns?</legend>
+          <div class="choice">
+            <label><input type="checkbox" name="grund" value="sehstaerke"><span>Mein Sehen hat sich verändert</span></label>
+            <label><input type="checkbox" name="grund" value="anstrengend"><span>Sehen ist anstrengend</span></label>
+            <label><input type="checkbox" name="grund" value="kopfschmerz"><span>Kopfschmerzen, Verspannungen</span></label>
+            <label><input type="checkbox" name="grund" value="vorsorge"><span>Vorsorge</span></label>
+            <label><input type="checkbox" name="grund" value="gleitsicht"><span>Gleitsichtbrille</span></label>
+            <label><input type="checkbox" name="grund" value="bildschirm"><span>Brille für den Bildschirm</span></label>
+            <label><input type="checkbox" name="grund" value="lowvision"><span>Brille reicht nicht mehr</span></label>
+            <label><input type="checkbox" name="grund" value="service"><span>Reparatur &amp; Service</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Welche Untersuchung?</legend>
+          <div class="choice">
+            <label><input type="radio" name="paket" value="basic"><span>Basic · 39 €</span></label>
+            <label><input type="radio" name="paket" value="sieben"><span>7 Stufen Sehanalyse · 89 €</span></label>
+            <label><input type="radio" name="paket" value="all"><span>All Inclusive</span></label>
+            <label><input type="radio" name="paket" value="offen" checked><span>Weiß ich noch nicht</span></label>
+          </div>
+          <p class="small"><a class="link" href="sehanalyse.html#pakete">Pakete vergleichen</a> · Nach der Buchung helfen Ihnen ein paar kurze Fragen bei der Wahl.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Wann passt es Ihnen?</legend>
+          <div class="fields">
+            <label class="field">Wunschtag<input type="date" name="tag"></label>
+            <label class="field">Tageszeit<select name="zeit"><option>Vormittag (9–13 Uhr)</option><option>Nachmittag (14–18 Uhr)</option><option>Egal</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Ihre Kontaktdaten</legend>
+          <div class="fields">
+            <label class="field">Name<input name="name" autocomplete="name" required></label>
+            <label class="field">Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+            <label class="field full">E-Mail<input name="email" type="email" autocomplete="email" required></label>
+            <label class="field full">Nachricht (optional)<textarea name="nachricht" placeholder="Was sollten wir vorab wissen?"></textarea></label>
+          </div>
+          <label class="consent"><input type="checkbox" required> Ich bin einverstanden, dass meine Angaben zur Terminvereinbarung verarbeitet werden. <a class="link" href="#">Datenschutz</a></label>
+        </fieldset>
+        <button class="btn btn-primary" type="submit" style="align-self:flex-start">Termin anfragen</button>
+        <div class="done" id="termin-done" role="status">
+          <h2 class="h3">Vielen Dank – Ihre Anfrage ist da.</h2>
+          <p class="body" style="margin:6px 0 16px">Wir bestätigen Ihren Termin per E-Mail oder Telefon. Möchten Sie sich jetzt kurz vorbereiten? Das dauert etwa zwei Minuten und spart Zeit im Termin.</p>
+          <a class="btn btn-primary" href="anamnese.html">Zur Vorbereitung</a>
+        </div>
+      </form>
+      <aside class="aside">
+        <div class="card"><p class="eyebrow">Öffnungszeiten</p>
+          <dl class="hours body"><dt>Mo, Di, Do, Fr</dt><dd>9–13 &amp; 14–18</dd><dt>Mittwoch</dt><dd>9–13</dd><dt>Samstag</dt><dd>n. V.</dd></dl></div>
+        <div class="card"><p class="eyebrow">Lieber telefonisch?</p><p class="h3"><a href="tel:+4942117315900" style="text-decoration:none">0421 17315900</a></p></div>
+        <div class="card"><p class="eyebrow">Bitte mitbringen</p>
+          <ul><li>Ihre aktuelle Brille (auch ältere)</li><li>Kontaktlinsenpass, falls vorhanden</li><li>Befunde vom Augenarzt, falls vorhanden</li><li>Ihre ausgefüllte Vorbereitung</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(() => {
+  const f = document.getElementById('termin-form');
+  const p = new URLSearchParams(location.search).get('paket');
+  if (p) { const r = f.querySelector(`input[name=paket][value=${p}]`); if (r) r.checked = true; }
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    f.querySelectorAll('fieldset, button[type=submit]').forEach(el => el.style.display = 'none');
+    document.getElementById('termin-done').style.display = 'block';
+  });
+})();
+</script>
+
+{{footer}}

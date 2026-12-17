@@ -1,0 +1,80 @@
+<svg width="920" height="620" viewBox="0 0 920 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_21_20)">
+<rect width="920" height="560" rx="32" fill="url(#paint0_linear_21_20)"/>
+<path d="M0 240L120 160L190 200L300 110L390 180L470 135L560 190L660 100L760 170L840 140L920 190V280H0V240Z" fill="#A9B8C8"/>
+<path d="M0 270L150 210L260 240L380 190L520 245L640 200L780 240L920 215V280H0V270Z" fill="#BFCAD5"/>
+<rect y="330" width="920" height="230" fill="url(#paint1_linear_21_20)"/>
+<rect x="376.5" y="229.5" width="167" height="101" rx="6.5" fill="url(#paint2_linear_21_20)" stroke-width="3" stroke="#5F6366"/>
+<rect x="442" y="332" width="36" height="22" fill="#8A8D8F"/>
+<rect x="395" y="248" width="120" height="6" rx="3" fill="#9AA9BA" fill-opacity="0.7"/>
+<rect x="395" y="266" width="90" height="6" rx="3" fill="#9AA9BA" fill-opacity="0.7"/>
+<rect x="395" y="284" width="120" height="6" rx="3" fill="#9AA9BA" fill-opacity="0.7"/>
+<rect x="395" y="302" width="90" height="6" rx="3" fill="#9AA9BA" fill-opacity="0.7"/>
+<g filter="url(#filter0_d_21_20)">
+<rect x="335" y="410" width="250" height="140" rx="6" fill="#FFFDF8"/>
+</g>
+<rect x="360" y="428" width="200" height="5" rx="2.5" fill="#6E6E69" fill-opacity="0.75"/>
+<rect x="360" y="445" width="200" height="5" rx="2.5" fill="#6E6E69" fill-opacity="0.75"/>
+<rect x="360" y="462" width="200" height="5" rx="2.5" fill="#6E6E69" fill-opacity="0.75"/>
+<rect x="360" y="479" width="200" height="5" rx="2.5" fill="#6E6E69" fill-opacity="0.75"/>
+<rect x="360" y="496" width="200" height="5" rx="2.5" fill="#6E6E69" fill-opacity="0.75"/>
+<rect x="360" y="513" width="120" height="5" rx="2.5" fill="#6E6E69" fill-opacity="0.75"/>
+<foreignObject x="-14" y="-14" width="948" height="588"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7px);clip-path:url(#bgblur_1_21_20_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="14" d="M920 560H0V0H920V560ZM676 80C560 64 360 64 244 80C208 88 198 132 202 206C208 356 250 484 460 490C670 484 712 356 718 206C722 132 712 88 676 80Z" fill="#FFFDF8" fill-opacity="0.38"/>
+<mask id="mask0_21_20" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="201" y="68" width="518" height="422">
+<path d="M244 80C360 64 560 64 676 80C712 88 722 132 718 206C712 356 670 484 460 490C250 484 208 356 202 206C198 132 208 88 244 80Z" fill="black"/>
+</mask>
+<g mask="url(#mask0_21_20)">
+<foreignObject x="188" y="204" width="253.224" height="314"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_2_21_20_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="12" d="M200 216H405C438 238 432 302 418 354C404 406 386 446 360 506H200V216Z" fill="#FFFDF8" fill-opacity="0.22"/>
+<foreignObject x="478.776" y="204" width="253.224" height="314"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_3_21_20_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="12" d="M720 216H515C482 238 488 302 502 354C516 406 534 446 560 506H720V216Z" fill="#FFFDF8" fill-opacity="0.22"/>
+</g>
+<path d="M244 80C360 64 560 64 676 80C712 88 722 132 718 206C712 356 670 484 460 490C250 484 208 356 202 206C198 132 208 88 244 80Z" stroke-width="4" stroke="#3C3C39"/>
+<line x1="460" y1="139.5" x2="770" y2="139.5" stroke="#3C3C39" stroke-opacity="0.7"/>
+<circle cx="460" cy="140" r="3.25" fill="#FFFDF8" stroke-width="1.5" stroke="#3C3C39"/>
+<rect x="770" y="124" width="59" height="32" rx="16" fill="#FFFDF8" fill-opacity="0.85"/>
+<text fill="#2E2E2C" style="white-space: pre" xml:space="preserve" font-family="Geist, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="0em"><tspan x="782" y="144.615">Ferne</tspan></text>
+<line x1="460" y1="279.5" x2="770" y2="279.5" stroke="#3C3C39" stroke-opacity="0.7"/>
+<circle cx="460" cy="280" r="3.25" fill="#FFFDF8" stroke-width="1.5" stroke="#3C3C39"/>
+<rect x="770" y="264" width="127" height="32" rx="16" fill="#FFFDF8" fill-opacity="0.85"/>
+<text fill="#2E2E2C" style="white-space: pre" xml:space="preserve" font-family="Geist, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="0em"><tspan x="782" y="284.615">Zwischenbereich</tspan></text>
+<line x1="460" y1="449.5" x2="770" y2="449.5" stroke="#3C3C39" stroke-opacity="0.7"/>
+<circle cx="460" cy="450" r="3.25" fill="#FFFDF8" stroke-width="1.5" stroke="#3C3C39"/>
+<rect x="770" y="434" width="56" height="32" rx="16" fill="#FFFDF8" fill-opacity="0.85"/>
+<text fill="#2E2E2C" style="white-space: pre" xml:space="preserve" font-family="Geist, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="0em"><tspan x="782" y="454.615">N&#xe4;he</tspan></text>
+<line x1="179" y1="299.5" x2="265" y2="299.5" stroke="#3C3C39" stroke-opacity="0.7"/>
+<circle cx="265" cy="300" r="3.25" fill="#FFFDF8" stroke-width="1.5" stroke="#3C3C39"/>
+<rect x="28" y="284" width="151" height="32" rx="16" fill="#FFFDF8" fill-opacity="0.85"/>
+<text fill="#2E2E2C" style="white-space: pre" xml:space="preserve" font-family="Geist, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="0em"><tspan x="40" y="304.615">Unscharfe Randzone</tspan></text>
+</g>
+<text fill="#6E6E69" style="white-space: pre" xml:space="preserve" font-family="Geist, system-ui, sans-serif" font-size="13" letter-spacing="0em"><tspan x="120" y="594.615">Durch das Gleitsichtglas: oben scharf in die Ferne, im schmalen Kanal auf den Bildschirm, unten auf den Text. </tspan><tspan x="120" y="614.615">Seitlich des Kanals liegen unscharfe Randzonen. (Platzhalter-Szene &#x2013; wird durch ein echtes Foto ersetzt.)</tspan></text>
+<defs>
+<filter id="filter0_d_21_20" x="319" y="400" width="282" height="172" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="6"/>
+<feGaussianBlur stdDeviation="8"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.12 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_21_20"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_21_20" result="shape"/>
+</filter>
+<clipPath id="bgblur_1_21_20_clip_path" transform="translate(14 14)"><path d="M920 560H0V0H920V560ZM676 80C560 64 360 64 244 80C208 88 198 132 202 206C208 356 250 484 460 490C670 484 712 356 718 206C722 132 712 88 676 80Z"/>
+</clipPath><clipPath id="bgblur_2_21_20_clip_path" transform="translate(-188 -204)"><path d="M200 216H405C438 238 432 302 418 354C404 406 386 446 360 506H200V216Z"/>
+</clipPath><clipPath id="bgblur_3_21_20_clip_path" transform="translate(-478.776 -204)"><path d="M720 216H515C482 238 488 302 502 354C516 406 534 446 560 506H720V216Z"/>
+</clipPath><linearGradient id="paint0_linear_21_20" x1="460" y1="0" x2="460" y2="560" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C9D7E6"/>
+<stop offset="0.38" stop-color="#E3E7EB"/>
+<stop offset="0.62" stop-color="#F2E7D6"/>
+<stop offset="1" stop-color="#F6E2D2"/>
+</linearGradient>
+<linearGradient id="paint1_linear_21_20" x1="460" y1="330" x2="460" y2="560" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E9DCCB"/>
+<stop offset="1" stop-color="#E2CDB8"/>
+</linearGradient>
+<linearGradient id="paint2_linear_21_20" x1="460" y1="228" x2="460" y2="332" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F7F8FA"/>
+<stop offset="1" stop-color="#E7ECF1"/>
+</linearGradient>
+<clipPath id="clip0_21_20">
+<rect width="920" height="560" rx="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>

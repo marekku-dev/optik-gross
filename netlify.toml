@@ -1,0 +1,23 @@
+# Static site: no build step on Netlify. Pages are pre-built locally with: python3 _build/build.py
+[build]
+  publish = "."
+  command = ""
+
+# Draft site: keep it out of search engines until launch (remove this block when the site goes live)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Build sources are not part of the public site
+[[redirects]]
+  from = "/_build/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/index.html"
+  status = 404
+  force = true
