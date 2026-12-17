@@ -133,6 +133,28 @@ def render(name, active, fname):
     return t
 
 
+NBSP = '\u00a0'
+RU_SHORT = r'(?:[А-Яа-яЁё]{1,2}|для|без|над|под|при|про|обо|изо|ото|что|как|или|из-за|из-под)'
+DE_SHORT = (r'(?:ab|als|am|an|auf|aus|bei|bis|das|dem|den|der|des|die|ein|eine|einen|einer|im|in|ins|mit|nach|ob|oder|ohne|um|und|von|vom|vor|wie|zu|zum|zur|für|über|unter|bei|beim|je|ist|es|sie|wir|so)')
+
+
+def typo_text(s, lang):
+    """Non-breaking spaces: no hanging short words, dashes, numbers with units."""
+    word = RU_SHORT if lang == 'ru' else DE_SHORT
+    pat = re.compile(r'(?<![\w\u00a0\-])(%s) (?=\S)' % word, re.I)
+    for _ in range(2):                                    # "и в", "in der"
+        s = pat.sub(lambda m: m.group(1) + NBSP, s)
+    s = re.sub(r' ([—–]) ', NBSP + r'\1 ', s)              # dash never starts a line
+    s = re.sub(r'(\d) (?=[%€]|[A-Za-zА-Яа-яÄÖÜäöüß])', r'\1' + NBSP, s)  # 39 €, 24 Monate
+    s = re.sub(r' (ли|же|бы|ж|б)(?=[\s.,!?;:)])', NBSP + r'\1', s) if lang == 'ru' else s
+    return s
+
+
+def typo(html, lang):
+    parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)', html, flags=re.S | re.I)
+    return ''.join(p if p.startswith('<') else typo_text(p, lang) for p in parts)
+
+
 def place(html, lang):
     """Point links and assets at the folder layout: DE in root, RU in ru/."""
     html = re.sub(r'((?:src|href)="|url\()img/', r'\1assets/img/', html)
@@ -155,7 +177,7 @@ for f, tpl, title, desc, active, cls in PAGES:
         print('skip', f)
         continue
     lang = 'ru' if f.endswith('.ru.html') else 'de'
-    html = place(page(title, desc, cls, render(tpl, active, f), lang), lang)
+    html = typo(place(page(title, desc, cls, render(tpl, active, f), lang), lang), lang)
     (OUT / ('ru/' + f.replace('.ru.html', '.html') if lang == 'ru' else f)).write_text(html)
     count += 1
 css = (SRC / 'css' / 'style.css').read_text()

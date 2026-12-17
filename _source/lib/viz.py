@@ -10,24 +10,33 @@ def _label(x, y, title, sub, anchor="start"):
     return s
 
 
-def _callout(px, py, lx, ly, title, sub, anchor):
-    # elbow leader: point -> (lx, ly-5)
-    ex = lx + (8 if anchor == "start" else -8)
-    path = f'<path d="M{px} {py} L{ex} {ly - 5}" stroke="{LINE}" fill="none"/>'
+ANGLE = 30          # every leader leaves its point at this angle to the horizontal
+COL_L, COL_R = 190, 770   # label columns: left labels end here, right labels start here
+
+
+def _callout(px, py, side, ys, title, sub):
+    """Leader from point (px, py): a 30° segment up/down to the label's row ys,
+    then a horizontal shelf to the label column. side: -1 left column, 1 right."""
+    import math
+    run = abs(ys - py) / math.tan(math.radians(ANGLE))
+    bx = px + side * run
+    edge = COL_L + 8 if side < 0 else COL_R - 8
+    assert (bx - edge) * side <= 0, f"leader for {title} overshoots its column"
+    path = f'<path d="M{px} {py} L{bx:.1f} {ys} H{edge}" stroke="{LINE}" fill="none"/>'
     dot = f'<circle cx="{px}" cy="{py}" r="4" fill="#FFFDF8" stroke="{BLUE}" stroke-width="1.5"/>'
-    tx = lx + (14 if anchor == "start" else -14)
-    return path + dot + _label(tx, ly, title, sub, anchor)
+    tx = COL_L if side < 0 else COL_R
+    return path + dot + _label(tx, ys + 5, title, sub, "end" if side < 0 else "start")
 
 
 def eye(labels):
     """Side view of an eye with what the analysis looks at."""
     L = labels
     cx, cy, r = 470, 250, 150
-    s = [f'<svg viewBox="0 0 920 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{L["aria"]}">',
+    s = [f'<svg viewBox="-20 0 1020 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{L["aria"]}">',
          '<defs><linearGradient id="eyeball" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4F6F8"/><stop offset="1" stop-color="#EEF1F4"/></linearGradient>'
          '<radialGradient id="retina" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#EECCB7"/><stop offset="1" stop-color="#F9E7D7"/></radialGradient></defs>']
     # light ray
-    s.append(f'<path d="M40 {cy} H{cx + 138}" stroke="{BLUE}" stroke-width="1.2" stroke-dasharray="4 5" opacity=".7"/>')
+    s.append(f'<path d="M{COL_L - 190} {cy} H{cx + 138}" stroke="{BLUE}" stroke-width="1.2" stroke-dasharray="4 5" opacity=".7"/>')
     # muscles
     s.append(f'<path d="M415 {cy - 146} Q520 {cy - 168} 600 {cy - 118}" stroke="#DC9B82" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55"/>')
     s.append(f'<path d="M415 {cy + 146} Q520 {cy + 168} 600 {cy + 118}" stroke="#DC9B82" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55"/>')
@@ -45,14 +54,14 @@ def eye(labels):
     # lens
     s.append(f'<ellipse cx="{cx - 100}" cy="{cy}" rx="20" ry="56" fill="#E3EBF2" stroke="{INK}" stroke-width="1.3"/>')
     # callouts
-    s.append(_label(40, cy - 22, L["ray"][0], L["ray"][1]))
-    s.append(_callout(cx - 164, cy - 34, 250, 120, *L["cornea"], "end"))
-    s.append(_callout(cx - 126, cy - 60, 250, 64, *L["angle"], "end"))
-    s.append(_callout(cx - 100, cy + 40, 250, 400, *L["lens"], "end"))
-    s.append(_callout(cx + 10, cy - 60, cx + 10, 40, *L["pressure"], "start"))
-    s.append(_callout(560, cy - 150, 690, 70, *L["muscles"], "start"))
-    s.append(_callout(cx + 138, cy, 690, 215, *L["macula"], "start"))
-    s.append(_callout(cx + 230, cy + 62, 690, 360, *L["nerve"], "start"))
+    s.append(_label(COL_L, cy + 24, L["ray"][0], L["ray"][1], "end"))
+    s.append(_callout(cx + 10, cy - 60, -1, 30, *L["pressure"]))
+    s.append(_callout(cx - 126, cy - 60, -1, 112, *L["angle"]))
+    s.append(_callout(cx - 164, cy - 34, -1, 194, *L["cornea"]))
+    s.append(_callout(cx - 100, cy + 40, -1, 352, *L["lens"]))
+    s.append(_callout(560, cy - 150, 1, 40, *L["muscles"]))
+    s.append(_callout(cx + 138, cy, 1, 180, *L["macula"]))
+    s.append(_callout(cx + 230, cy + 62, 1, 335, *L["nerve"]))
     s.append('</svg>')
     return "".join(s)
 
