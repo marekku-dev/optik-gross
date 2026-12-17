@@ -633,3 +633,15 @@ body::after{content:"";position:absolute;inset:0;z-index:40;pointer-events:none;
 @media (max-width:760px){.wz-q{font-size:28px}.wz-hints li{grid-template-columns:1fr}.wz-nav .btn{flex:1}}
 .wz-legend{display:flex;flex-direction:column;gap:14px;padding:0;margin:0 0 4px;float:none;width:100%}
 .wz-legend .wz-q{display:block}
+/* product index: align every column to the cap height (top of the letters) */
+.products .svc,.page .products .svc{align-items:start}
+.products .svc::before,.products .svc .t>:first-child,.products .svc .t>:last-child,.products .svc .body{align-self:start;text-box:trim-both cap alphabetic}
+.products .svc .body{line-height:1.55}
+.products .svc .t>:last-child{line-height:1}
+/* process chart: no horizontal lines */
+.ln-row:not(.ln-head):not(.ln-why),.ln-why{border-top:0}
+.ln-row:not(.ln-head):not(.ln-why)::before{display:none}
+.wz{max-width:832px;width:100%}
+.wz .wz-q{max-width:none}
+.wz-group{border-top:0;padding:0;margin-top:22px}
+.wz-group:first-of-type{margin-top:8px}
