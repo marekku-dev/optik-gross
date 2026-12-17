@@ -1,4 +1,4 @@
-# Static site: no build step on Netlify. Pages are pre-built locally with: python3 _build/build.py
+# Static site: no build step on Netlify. Pages are pre-built locally with: python3 _source/build.py
 [build]
   publish = "."
   command = ""
@@ -11,7 +11,7 @@
 
 # Build sources are not part of the public site
 [[redirects]]
-  from = "/_build/*"
+  from = "/_source/*"
   to = "/index.html"
   status = 404
   force = true

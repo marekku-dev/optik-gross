@@ -1,10 +1,32 @@
 # Optik Gross — website
 
-Static site (DE + RU). Pages are generated from templates in `_build/src/`.
+Static site, German and Russian. Hosted on Netlify, deployed on every push to `main`.
 
-- Edit templates, styles and texts in `_build/src/` (RU strings: `i18n_ru.py`, `i18n_ru_gleit.py`).
-- Rebuild: `python3 _build/build.py` (from this folder) — writes all `*.html`, `style.css`, `img/`.
-- Preview locally: `python3 -m http.server 8000` → http://localhost:8000
-- Deploy: push to GitHub → Netlify publishes automatically (see `netlify.toml`).
+## Structure
 
-Client materials (`materials/`) are kept out of the repository.
+```
+index.html, *.html     German pages (generated)
+ru/*.html              Russian pages (generated)
+assets/css/            style.css (generated from _source/css)
+assets/img/            images
+assets/icons/          favicon, app icons, web manifest
+_source/               everything you edit
+  build.py             builds the pages
+  templates/           page templates (*.tpl.html) and shared blocks (parts/)
+  i18n/                Russian strings
+  lib/                 header, footer, page shell; generated diagrams
+  css/style.css        styles
+  svg/                 inline SVGs: logo, diagrams (*_ru = Russian versions)
+  img/, icons/         image and icon sources (copied to assets/)
+  tools/               scripts used to render the mesh backgrounds
+netlify.toml           hosting settings
+```
+
+## Workflow
+
+1. Edit files in `_source/`.
+2. Rebuild: `python3 _source/build.py` (from this folder).
+3. Preview: `python3 -m http.server 8000` → http://localhost:8000
+4. Commit and push — Netlify publishes automatically.
+
+Client materials live outside the repository (`materials/` is ignored).
