@@ -64,7 +64,7 @@
       <div class="ln-row" role="row"><span role="rowheader" class="ln-name">Dokumentation</span><span role="cell" class="on"><i></i></span><span role="cell" class="on"><i></i></span><span role="cell" class=""><i></i></span><span role="cell" class=""><i></i></span><span role="cell" class="on"><i></i></span><span role="cell" class=""><i></i></span><span role="cell" class=""><i></i></span></div>
       <div class="ln-row" role="row"><span role="rowheader" class="ln-name">Begleitung</span><span role="cell" class="on"><i></i></span><span role="cell" class=""><i></i></span><span role="cell" class="on"><i></i></span><span role="cell" class="on"><i></i></span><span role="cell" class=""><i></i></span><span role="cell" class=""><i></i></span><span role="cell" class="on"><i></i></span></div>
       <div class="ln-row ln-why" role="row"><span role="rowheader" class="ln-name">Wozu</span><span role="cell">damit wir wissen, wofür Sie Ihre Augen brauchen</span><span role="cell">damit wir Ursachen finden, nicht nur Werte</span><span role="cell">damit das Glas zu Ihrem Alltag passt</span><span role="cell">damit Form, Sitz und Funktion stimmen</span><span role="cell">damit das Glas genau vor Ihrem Auge sitzt</span><span role="cell">damit jede Brille geprüft das Haus verlässt</span><span role="cell">damit Sie sich vom ersten Tag an wohlfühlen</span></div>
-    </div>
+    <ol class="lanes-m"><li><span class="n">01</span><div><b>Persönliche Anamnese</b><span class="lm-tags"><i class="lm-0">Expertise</i><i class="lm-2">Dokumentation</i><i class="lm-3">Begleitung</i></span><p>damit wir wissen, wofür Sie Ihre Augen brauchen</p></div></li><li><span class="n">02</span><div><b>Präzise Sehanalyse</b><span class="lm-tags"><i class="lm-0">Expertise</i><i class="lm-1">Diagnosetechnologie</i><i class="lm-2">Dokumentation</i></span><p>damit wir Ursachen finden, nicht nur Werte</p></div></li><li><span class="n">03</span><div><b>Glasberatung</b><span class="lm-tags"><i class="lm-0">Expertise</i><i class="lm-3">Begleitung</i></span><p>damit das Glas zu Ihrem Alltag passt</p></div></li><li><span class="n">04</span><div><b>Fassungsberatung</b><span class="lm-tags"><i class="lm-0">Expertise</i><i class="lm-3">Begleitung</i></span><p>damit Form, Sitz und Funktion stimmen</p></div></li><li><span class="n">05</span><div><b>3D-Video­zentrierung</b><span class="lm-tags"><i class="lm-1">Diagnosetechnologie</i><i class="lm-2">Dokumentation</i></span><p>damit das Glas genau vor Ihrem Auge sitzt</p></div></li><li><span class="n">06</span><div><b>Meisterwerkstatt</b><span class="lm-tags"><i class="lm-0">Expertise</i><i class="lm-1">Diagnosetechnologie</i></span><p>damit jede Brille geprüft das Haus verlässt</p></div></li><li><span class="n">07</span><div><b>Abholung &amp; Anpassung</b><span class="lm-tags"><i class="lm-0">Expertise</i><i class="lm-3">Begleitung</i></span><p>damit Sie sich vom ersten Tag an wohlfühlen</p></div></li></ol></div>
 
   </div>
 </section>
@@ -142,5 +142,18 @@
   </div>
 </footer>
 
+<script>
+/* phone: hide the second header row while scrolling down, show it again on the way up */
+(() => {
+  const h = document.querySelector('.site-header'); if (!h) return;
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (Math.abs(y - last) < 6) return;
+    h.classList.toggle('h-compact', y > last && y > 80);
+    last = y;
+  }, {passive: true});
+})();
+</script>
 </body>
 </html>

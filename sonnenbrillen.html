@@ -120,5 +120,18 @@
   </div>
 </footer>
 
+<script>
+/* phone: hide the second header row while scrolling down, show it again on the way up */
+(() => {
+  const h = document.querySelector('.site-header'); if (!h) return;
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (Math.abs(y - last) < 6) return;
+    h.classList.toggle('h-compact', y > last && y > 80);
+    last = y;
+  }, {passive: true});
+})();
+</script>
 </body>
 </html>

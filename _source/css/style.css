@@ -657,3 +657,68 @@ body::after{content:"";position:absolute;inset:0;z-index:40;pointer-events:none;
   .step-card>*{min-width:0}
   .step-card .vorteil{grid-column:2;border-left:0;padding-left:0}
 }
+:root{--header-h:84px}
+.aside{top:calc(var(--header-h) + 24px)}
+/* ===== phone versions of the diagrams ===== */
+.viz-mob,.lanes-m{display:none}
+.eye-legend,.sym-m,.lanes-m{list-style:none;margin:0;padding:0}
+@media (max-width:760px){
+  .viz-desk,.lanes>.ln-row{display:none}
+  .viz-mob{display:block}
+  .viz-card,.viz-card:not(.bare){overflow:visible;padding:0}
+  .viz-card svg{min-width:0}
+  .lanes{overflow:visible;padding:20px 18px}
+  /* eye: numbered drawing + legend */
+  .eye-legend{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px;counter-reset:none}
+  .eye-legend li{display:grid;grid-template-columns:28px 1fr;column-gap:12px;align-items:start}
+  .eye-legend .n{grid-row:span 2;width:24px;height:24px;border-radius:50%;background:var(--blueink);color:#FFFDF8;font:600 12px/24px var(--ff-body);text-align:center}
+  .eye-legend li:nth-child(7) .n{background:var(--coral)}
+  .eye-legend b{font-weight:500;font-size:15px;color:var(--ink)}
+  .eye-legend span:not(.n){font-size:14px;color:var(--muted)}
+  /* symptoms: symptom -> possible causes */
+  .sym-m{display:flex;flex-direction:column;gap:22px}
+  .sym-m .sm-s{font-family:var(--ff-head);font-size:18px;line-height:1.3;color:var(--ink);margin:0 0 8px}
+  .sym-m ul{list-style:none;margin:0;padding:0 0 0 18px;border-left:1.5px solid rgba(91,107,133,.35);display:flex;flex-direction:column;gap:8px}
+  .sym-m ul li{display:flex;flex-direction:column;gap:2px;font-size:15px;color:var(--ink)}
+  .sym-m ul li.maybe span{opacity:.75}
+  .sym-m em{font-style:normal;font-size:11px;font-weight:500;letter-spacing:.06em}
+  :lang(ru) .sym-m .sm-s{font-family:'Montserrat',system-ui,sans-serif}
+  /* process: vertical steps */
+  .lanes-m{display:flex;flex-direction:column}
+  .lanes-m li{display:grid;grid-template-columns:34px 1fr;gap:12px;position:relative;padding-bottom:22px}
+  .lanes-m li:not(:last-child)::before{content:"";position:absolute;left:16px;top:30px;bottom:4px;width:1.5px;background:rgba(91,107,133,.25)}
+  .lanes-m .n{width:32px;height:32px;border-radius:50%;background:var(--blueink);color:#FFFDF8;font:600 12px/32px var(--ff-body);text-align:center}
+  .lanes-m b{display:block;font-family:var(--ff-head);font-weight:400;font-size:18px;line-height:1.3;color:var(--ink);padding-top:4px}
+  .lanes-m b br{display:none}
+  .lm-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .lm-tags i{font-style:normal;font-size:12px;font-weight:500;color:var(--blueink);border:1px solid rgba(91,107,133,.35);border-radius:999px;padding:3px 10px}
+  .lm-tags i.lm-3{color:#A9634B;border-color:rgba(220,155,130,.6)}
+  .lanes-m p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+  :lang(ru) .lanes-m b{font-family:'Montserrat',system-ui,sans-serif}
+}
+@media (max-width:760px){
+  .eye-legend{grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:16px}
+  .eye-legend li{grid-template-columns:20px 1fr;column-gap:8px;align-content:start;row-gap:2px}
+  .eye-legend .n{width:18px;height:18px;font-size:10px;line-height:18px}
+  .eye-legend b{font-size:13px;line-height:1.3}
+  .eye-legend span:not(.n){font-size:12px;line-height:1.35}
+}
+@media (max-width:760px){
+  .eye-legend li{display:block;position:relative;padding-left:28px;align-self:start}
+  .eye-legend .n{position:absolute;left:0;top:0}
+  .eye-legend b,.eye-legend span:not(.n){display:block}
+  .eye-legend span:not(.n){margin-top:2px}
+}
+/* CTA ends exactly in the footer colour: the mesh fades out at the bottom too */
+.cta::before{-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(180deg,transparent,#000 35%,#000 65%,transparent)}
+@media (max-width:760px){.footer-legal nav{flex-wrap:wrap;row-gap:10px}.footer-legal nav span{flex-basis:100%}}
+/* phone header: second row folds away on scroll down */
+@media (max-width:760px){
+  .site-header{transition:row-gap .35s ease,padding .35s ease}
+  .site-header>nav{max-height:40px;transition:max-height .35s ease,opacity .25s ease;overflow-y:hidden}
+  .site-header.h-compact{row-gap:0}
+  .site-header.h-compact>nav{max-height:0;opacity:0;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){.site-header,.site-header>nav{transition:none}}
+@media (max-width:760px){.lm-tags{display:none}.lanes-m b{margin-bottom:4px}.lanes-m li{padding-bottom:18px}}
+@media (max-width:760px){.site-header .lang{display:none}}

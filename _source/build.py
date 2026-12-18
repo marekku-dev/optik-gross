@@ -107,6 +107,15 @@ def part(name):
     return (TPL / 'parts' / f'{name}.html')
 
 
+def load_part(name):
+    html = part(name).read_text()
+    if name.startswith('lanes'):            # process table + its vertical phone version
+        body = html.rstrip()
+        assert body.endswith('</div>')
+        html = body[:-6] + viz.lanes_mobile(html) + '</div>\n'   # inside the .lanes plaque
+    return html
+
+
 def render(name, active, fname):
     lang = 'ru' if fname.endswith('.ru.html') else 'de'
     de_f = next((d for d, r in RU.items() if r == fname), fname)
@@ -118,7 +127,7 @@ def render(name, active, fname):
         t = re.sub(r'\{\{svg:(\w+)\}\}', lambda m: '{{svg:%s_ru}}' % m.group(1) if m.group(1) + '_ru' in SVG else m.group(0), t)
         t = re.sub(r'\{\{gen:(eye|symptoms)\}\}', r'{{gen:\1_ru}}', t)
     for _ in range(3):  # parts may include parts
-        t = re.sub(r'\{\{part:([\w.-]+)\}\}', lambda m: part(m.group(1)).read_text(), t)
+        t = re.sub(r'\{\{part:([\w.-]+)\}\}', lambda m: load_part(m.group(1)), t)
     if gen_ru:
         t = tr_text(t, fname)
     t = t.replace('{{calendly}}', CALENDLY)

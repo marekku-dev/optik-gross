@@ -32,7 +32,7 @@ def eye(labels):
     """Side view of an eye with what the analysis looks at."""
     L = labels
     cx, cy, r = 470, 250, 150
-    s = [f'<svg viewBox="-20 0 1020 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{L["aria"]}">',
+    s = [
          '<defs><linearGradient id="eyeball" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4F6F8"/><stop offset="1" stop-color="#EEF1F4"/></linearGradient>'
          '<radialGradient id="retina" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#EECCB7"/><stop offset="1" stop-color="#F9E7D7"/></radialGradient></defs>']
     # light ray
@@ -53,6 +53,8 @@ def eye(labels):
     s.append(f'<path d="M{cx - 128} {cy - 66} L{cx - 116} {cy - 26} M{cx - 128} {cy + 66} L{cx - 116} {cy + 26}" stroke="{BLUE}" stroke-width="5" stroke-linecap="round"/>')
     # lens
     s.append(f'<ellipse cx="{cx - 100}" cy="{cy}" rx="20" ry="56" fill="#E3EBF2" stroke="{INK}" stroke-width="1.3"/>')
+    shapes = s[:]
+    s = []
     # callouts
     s.append(_label(COL_L, cy + 24, L["ray"][0], L["ray"][1], "end"))
     s.append(_callout(cx + 10, cy - 60, -1, 30, *L["pressure"]))
@@ -62,8 +64,25 @@ def eye(labels):
     s.append(_callout(560, cy - 150, 1, 40, *L["muscles"]))
     s.append(_callout(cx + 138, cy, 1, 180, *L["macula"]))
     s.append(_callout(cx + 230, cy + 62, 1, 335, *L["nerve"]))
-    s.append('</svg>')
-    return "".join(s)
+    desk = (f'<svg viewBox="-20 0 1020 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{L["aria"]}">'
+            + "".join(shapes) + "".join(s) + '</svg>')
+    # phone: the drawing alone with numbered points, labels in a legend below
+    pts = [("ray", cx - 196, cy), ("cornea", cx - 164, cy - 34), ("angle", cx - 126, cy - 60),
+           ("lens", cx - 100, cy + 40), ("pressure", cx + 10, cy - 60), ("muscles", 560, cy - 150),
+           ("macula", cx + 138, cy), ("nerve", cx + 230, cy + 62)]
+    m = [f'<svg viewBox="{cx - 216} {cy - 196} 500 392" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
+         "".join(shapes).replace('id="eyeball"', 'id="eyeball-m"').replace('url(#eyeball)', 'url(#eyeball-m)')
+         .replace('id="retina"', 'id="retina-m"').replace('url(#retina)', 'url(#retina-m)')]
+    for i, (k, x, y) in enumerate(pts, 1):
+        fill = "#DC9B82" if k == "macula" else BLUE
+        m.append(f'<circle cx="{x}" cy="{y}" r="14" fill="{fill}" stroke="#FFFDF8" stroke-width="2"/>'
+                 f'<text x="{x}" y="{y + 5}" text-anchor="middle" font-family="Geist, system-ui, sans-serif" '
+                 f'font-size="14" font-weight="600" fill="#FFFDF8">{i}</text>')
+    m.append('</svg>')
+    legend = "".join(f'<li><span class="n">{i}</span><b>{L[k][0]}</b><span>{L[k][1]}</span></li>'
+                     for i, (k, _, _) in enumerate(pts, 1))
+    mob = "".join(m) + f'<ol class="eye-legend" aria-label="{L["aria"]}">{legend}</ol>'
+    return f'<div class="viz-desk">{desk}</div><div class="viz-mob">{mob}</div>'
 
 
 def symptoms(sym, causes, links, aria):
@@ -89,7 +108,40 @@ def symptoms(sym, causes, links, aria):
         s.append(f'<text x="{rx1 + 22}" y="{y - 3}" font-family="Poppins, Montserrat, system-ui, sans-serif" font-size="16" fill="{INK}">{t}</text>')
         s.append(f'<text x="{rx1 + 22}" y="{y + 17}" font-family="Geist, system-ui, sans-serif" font-size="12" font-weight="500" letter-spacing=".06em" fill="{col}">{tag}</text>')
     s.append('</svg>')
-    return "".join(s)
+    mob = []
+    for i, name in enumerate(sym):
+        items = "".join(
+            f'<li class="{"maybe" if dashed else ""}"><span>{causes[b][0]}</span>'
+            f'<em style="color:{causes[b][2]}">{causes[b][1]}</em></li>'
+            for (a2, b, dashed) in links if a2 == i)
+        mob.append(f'<li><p class="sm-s">{name}</p><ul>{items}</ul></li>')
+    return (f'<div class="viz-desk">{"".join(s)}</div>'
+            f'<ol class="viz-mob sym-m" aria-label="{aria}">{"".join(mob)}</ol>')
+
+
+
+def lanes_mobile(html):
+    """Turn the process table (parts/lanes) into a vertical list of steps for phones."""
+    import re
+    rows = re.findall(r'<div class="ln-row([^"]*)"[^>]*>(.*?)</div>', html, flags=re.S)
+    cells = lambda r: re.findall(r'<span[^>]*?(?:class="([^"]*)")?[^>]*>(.*?)</span>', r, flags=re.S)
+    head = [c[1] for c in cells(rows[0][1])][1:]
+    lanes, why = [], None
+    for cls, r in rows[1:]:
+        cs = re.findall(r'<span role="(\w+)"(?: class="([^"]*)")?>(.*?)</span>', r, flags=re.S)
+        name = re.sub(r'<[^>]+>', '', cs[0][2]).strip()
+        if 'ln-why' in cls:
+            why = (name, [c[2] for c in cs[1:]])
+        else:
+            lanes.append((name, ['on' in c[1] for c in cs[1:]]))
+    out = []
+    for i, step in enumerate(head):
+        num = re.search(r'<b>(.*?)</b>', step).group(1)
+        title = re.sub(r'<b>.*?</b>', '', step)
+        tags = "".join(f'<i class="lm-{j}">{n}</i>' for j, (n, on) in enumerate(lanes) if on[i])
+        w = f'<p>{why[1][i]}</p>' if why else ''
+        out.append(f'<li><span class="n">{num}</span><div><b>{title}</b><span class="lm-tags">{tags}</span>{w}</div></li>')
+    return f'<ol class="lanes-m">{"".join(out)}</ol>'
 
 
 EYE_DE = dict(

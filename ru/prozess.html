@@ -64,7 +64,7 @@
       <div class="ln-row" role="row"><span role="rowheader" class="ln-name">Документирование</span><span role="cell" class="on"><i></i></span><span role="cell" class="on"><i></i></span><span role="cell" class=""><i></i></span><span role="cell" class=""><i></i></span><span role="cell" class="on"><i></i></span><span role="cell" class=""><i></i></span><span role="cell" class=""><i></i></span></div>
       <div class="ln-row" role="row"><span role="rowheader" class="ln-name">Сопровождение</span><span role="cell" class="on"><i></i></span><span role="cell" class=""><i></i></span><span role="cell" class="on"><i></i></span><span role="cell" class="on"><i></i></span><span role="cell" class=""><i></i></span><span role="cell" class=""><i></i></span><span role="cell" class="on"><i></i></span></div>
       <div class="ln-row ln-why" role="row"><span role="rowheader" class="ln-name">Зачем</span><span role="cell">чтобы понять, для чего вам нужны глаза</span><span role="cell">чтобы найти причины, а не только цифры</span><span role="cell">чтобы линза подходила вашей жизни</span><span role="cell">чтобы форма, посадка и функция совпали</span><span role="cell">чтобы линза стояла точно перед глазом</span><span role="cell">чтобы каждая пара уходила проверенной</span><span role="cell">чтобы с первого дня было комфортно</span></div>
-    </div>
+    <ol class="lanes-m"><li><span class="n">01</span><div><b>Анамнез</b><span class="lm-tags"><i class="lm-0">Экспертиза</i><i class="lm-2">Документирование</i><i class="lm-3">Сопровождение</i></span><p>чтобы понять, для чего вам нужны глаза</p></div></li><li><span class="n">02</span><div><b>Точный анализ зрения</b><span class="lm-tags"><i class="lm-0">Экспертиза</i><i class="lm-1">Диагностика</i><i class="lm-2">Документирование</i></span><p>чтобы найти причины, а не только цифры</p></div></li><li><span class="n">03</span><div><b>Подбор линз</b><span class="lm-tags"><i class="lm-0">Экспертиза</i><i class="lm-3">Сопровождение</i></span><p>чтобы линза подходила вашей жизни</p></div></li><li><span class="n">04</span><div><b>Подбор оправы</b><span class="lm-tags"><i class="lm-0">Экспертиза</i><i class="lm-3">Сопровождение</i></span><p>чтобы форма, посадка и функция совпали</p></div></li><li><span class="n">05</span><div><b>3D-видео­центрирование</b><span class="lm-tags"><i class="lm-1">Диагностика</i><i class="lm-2">Документирование</i></span><p>чтобы линза стояла точно перед глазом</p></div></li><li><span class="n">06</span><div><b>Своя мастерская</b><span class="lm-tags"><i class="lm-0">Экспертиза</i><i class="lm-1">Диагностика</i></span><p>чтобы каждая пара уходила проверенной</p></div></li><li><span class="n">07</span><div><b>Выдача и подгонка</b><span class="lm-tags"><i class="lm-0">Экспертиза</i><i class="lm-3">Сопровождение</i></span><p>чтобы с первого дня было комфортно</p></div></li></ol></div>
 
   </div>
 </section>
@@ -142,5 +142,18 @@
   </div>
 </footer>
 
+<script>
+/* phone: hide the second header row while scrolling down, show it again on the way up */
+(() => {
+  const h = document.querySelector('.site-header'); if (!h) return;
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (Math.abs(y - last) < 6) return;
+    h.classList.toggle('h-compact', y > last && y > 80);
+    last = y;
+  }, {passive: true});
+})();
+</script>
 </body>
 </html>
